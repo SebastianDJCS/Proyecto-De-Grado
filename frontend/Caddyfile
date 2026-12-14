@@ -1,5 +1,5 @@
-# Caddy obtiene y renueva el certificado Let's Encrypt solo (puertos 80/443).
-ricardocogollo.tech {
+# 1. Gestor de Horarios Académicos (React + FastAPI)
+horarios.ricardocogollo.tech {
 	encode gzip
 
 	@api path /api/*
@@ -16,7 +16,13 @@ ricardocogollo.tech {
 	}
 }
 
-# Si alguien entra por la IP, redirige al dominio.
+# 2. Portafolio Personal (Django)
+ricardocogollo.tech, www.ricardocogollo.tech {
+	encode gzip
+	reverse_proxy portafolio-web:8000
+}
+
+# Si alguien entra por la IP directa, redirige al portafolio.
 http:// {
 	redir https://ricardocogollo.tech{uri} permanent
 }
